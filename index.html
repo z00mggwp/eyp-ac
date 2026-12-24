@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; frame-src blob:; base-uri 'none'; form-action 'none'">
+<title>EYP Aç — resmi yazı (.eyp) görüntüleyici</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>EYP Aç</h1>
+  <p>Resmi yazışma paketlerini (<b>.eyp</b>) ve KEP iletilerini (<b>.eml</b>) tarayıcıda açın.
+  Dosyanız hiçbir yere gönderilmez.</p>
+</header>
+<main>
+  <label id="birak">
+    <input type="file" id="dosya" accept=".eyp,.eml,.zip">
+    <strong>Dosyayı buraya sürükleyin</strong>
+    <span>ya da tıklayıp seçin</span>
+  </label>
+  <p><button type="button" id="ornek">Örnek bir yazı ile dene</button></p>
+  <p id="hata" role="alert" hidden></p>
+  <div id="sonuc" aria-live="polite"></div>
+</main>
+<footer>
+  <p>Bu araç elektronik imzayı <b>doğrulamaz</b>; yalnızca paketteki özetlerin dosyalarla uyuşup uyuşmadığına bakar.
+  Resmi işlemde kurumun doğrulama adresini kullanın.</p>
+  <p><a href="https://github.com/z00mggwp/eyp-ac">Kaynak kodu (MIT)</a></p>
+</footer>
+<script src="src/zip.js"></script>
+<script src="src/xml.js"></script>
+<script src="src/der.js"></script>
+<script src="src/eml.js"></script>
+<script src="src/eyp.js"></script>
+<script src="src/ornek.js"></script>
+<script src="src/arayuz.js"></script>
+</body>
+</html>
