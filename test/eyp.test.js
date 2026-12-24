@@ -27,6 +27,15 @@ test('üstveri, dağıtım, ekler ve ilgiler okunur', async () => {
   assert.equal(p.ustYazi.ad, 'ustyazi.pdf');
 });
 
+test('yüzde kodlu Türkçe ek adı üstverideki adla eşleşir', async () => {
+  const d = paketUret();
+  d['Ustveri/Ustveri.xml'] = d['Ustveri/Ustveri.xml'].replace('program.pdf', 'şenlik programı.pdf');
+  d[`Ekler/${encodeURIComponent('şenlik programı.pdf')}`] = d['Ekler/program.pdf'];
+  delete d['Ekler/program.pdf'];
+  const p = await eypOku(oku(d));
+  assert.equal(p.ekDosyalari[0].ad, p.ekler[0].dosyaAdi);
+});
+
 test('dokunulmamış paket özetlerle uyuşur', async () => {
   assert.equal(butunluk(await eypOku(oku(paketUret()))), 'uyuyor');
 });

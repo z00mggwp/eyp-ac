@@ -32,7 +32,7 @@
   const liste = (baslik, ogeler) => (ogeler.length ? el('section', {}, el('h2', {}, baslik), el('ul', {}, ...ogeler.map((o) => el('li', {}, ...[o].flat())))) : null);
 
   const DURUM = {
-    uyuyor: 'Dosyalar paketteki özetlerle uyuşuyor. (İmzanın geçerliliği denetlenmedi.)',
+    uyuyor: 'Dosyalar paketteki özetlerle uyuşuyor.',
     uymuyor: 'DİKKAT: Paketin içeriği, özet ya da imza kaydıyla uyuşmuyor. Dosya değiştirilmiş veya bozulmuş olabilir.',
     eksik: 'Bütünlük kontrol edilemedi: pakette özet yok ya da tanınmayan bir algoritma var.',
   };
@@ -42,6 +42,8 @@
     const kutu = el('article');
     const durum = butunluk(p);
     kutu.append(el('p', { className: `durum ${durum}` }, DURUM[durum]));
+    kutu.append(el('p', { className: 'uyari' }, el('b', {}, 'Bu araç elektronik imzayı doğrulamaz. '),
+      'Belgenin gerçek olduğunu buradan anlayamazsınız; resmi işlemde kurumun doğrulama hizmetini kullanın.'));
 
     const alanlar = [['Konu', p.konu], ['Sayı', p.sayi], ['Tarih', tarih(p.tarih)], ['Oluşturan', p.olusturan], ['Gizlilik', p.guvenlik]];
     kutu.append(el('dl', {}, ...alanlar.filter(([, v]) => v).flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, v)])));
